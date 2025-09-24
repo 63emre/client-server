@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Traffic Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <header>
+        <h1>🌐 Network Traffic Monitor</h1>
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">HTTP Port:</span>
+                <span class="status-value" id="http-port">3000</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">TCP Port:</span>
+                <span class="status-value" id="tcp-port">8080</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Bağlı TCP Client:</span>
+                <span class="status-value" id="tcp-clients-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HTTP Panel -->
+        <div class="panel http-panel">
+            <div class="panel-header">
+                <h2>📡 HTTP Traffic</h2>
+                <div class="panel-controls">
+                    <button onclick="clearHttpLogs()" class="btn btn-clear">Temizle</button>
+                    <button onclick="testHttpEndpoint()" class="btn btn-test">Test İsteği</button>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>HTTP Test</h3>
+                <div class="test-form">
+                    <select id="http-method">
+                        <option value="GET">GET</option>
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="DELETE">DELETE</option>
+                    </select>
+                    <input type="text" id="http-url" placeholder="URL (örn: /api/test)" value="/api/test">
+                    <textarea id="http-body" placeholder="Request Body (JSON)"></textarea>
+                    <button onclick="sendHttpRequest()" class="btn btn-send">Gönder</button>
+                </div>
+            </div>
+
+            <div class="logs-container">
+                <div id="http-logs" class="logs"></div>
+            </div>
+        </div>
+
+        <!-- TCP Panel -->
+        <div class="panel tcp-panel">
+            <div class="panel-header">
+                <h2>🔌 TCP Traffic</h2>
+                <div class="panel-controls">
+                    <button onclick="clearTcpLogs()" class="btn btn-clear">Temizle</button>
+                </div>
+            </div>
+
+            <div class="tcp-clients">
+                <h3>Bağlı Client'lar</h3>
+                <div id="tcp-clients-list" class="clients-list"></div>
+            </div>
+
+            <div class="test-section">
+                <h3>TCP Mesaj Gönder</h3>
+                <div class="test-form">
+                    <select id="tcp-client-select">
+                        <option value="">Client Seç</option>
+                    </select>
+                    <input type="text" id="tcp-message" placeholder="Mesaj yazın...">
+                    <button onclick="sendTcpMessage()" class="btn btn-send">Gönder</button>
+                </div>
+            </div>
+
+            <div class="logs-container">
+                <div id="tcp-logs" class="logs"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="connection-status">
+            <span class="status-indicator" id="connection-status">🔴 Bağlantı Bekleniyor</span>
+        </div>
+        <div class="instructions">
+            <strong>Kullanım:</strong>
+            <span>HTTP test için sol panel, TCP test için: <code>telnet localhost 8080</code></span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

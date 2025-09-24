@@ -1,0 +1,19 @@
+{
+  "name": "network-traffic-monitor",
+  "version": "1.0.0",
+  "description": "HTTP ve TCP/IP trafiğini izleme aracı",
+  "main": "server.js",
+  "scripts": {
+    "tun": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.4",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {},
+  "keywords": ["network", "monitoring", "tcp", "http"],
+  "author": "",
+  "license": "MIT"
+}
